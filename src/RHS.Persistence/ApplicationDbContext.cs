@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using RHS.Application.Data;
 using RHS.Domain.Common.ValueObjects;
+using RHS.Domain.Project;
+using RHS.Domain.Project.Entities;
+using RHS.Domain.Project.ValueObjects;
 using RHS.Domain.Resume;
-using RHS.Domain.Resume.Entities;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Persistence;
@@ -15,11 +17,11 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     
     public DbSet<ResumeEntity> Resumes { get; set; }
     public DbSet<ProjectEntity> Projects { get; set; }
-    
+    public DbSet<ProjectMediaEntity> ProjectMedia { get; set; }
+
     public void SaveChanges(CancellationToken cancellationToken = default)
     {
         base.SaveChanges();
-        //base.SaveChangesAsync(cancellationToken);
     }
 
     public override int SaveChanges()
@@ -30,6 +32,11 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         return base.SaveChangesAsync(cancellationToken);
+    }
+
+    Task IApplicationDbContext.SaveChangesAsync(CancellationToken cancellationToken)
+    {
+        return SaveChangesAsync(cancellationToken);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

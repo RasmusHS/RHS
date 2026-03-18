@@ -1,12 +1,11 @@
 ﻿using RHS.Application.CQRS.DTO.Project.Query;
-using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Application.CQRS.DTO.Resume.Query;
 
 public record QueryResumeDto 
 {
     public QueryResumeDto(Guid id, string introduction, string firstName, string lastName, string street, string zipCode, string city, string email, 
-        string gitHubLink, string linkedInLink, byte[] photo, List<QueryProjectDto> projects, DateTime created, DateTime lastModified)
+        string gitHubLink, string linkedInLink, List<QueryProjectDto> projects, DateTime created, DateTime lastModified)
     {
         Id = id;
         
@@ -19,7 +18,6 @@ public record QueryResumeDto
         Email = email;
         GitHubLink = gitHubLink;
         LinkedInLink = linkedInLink;
-        Photo = photo;
         
         Projects = projects;
         
@@ -39,7 +37,6 @@ public record QueryResumeDto
     public string Email { get; set; }
     public string GitHubLink { get; set; }
     public string LinkedInLink { get; set; }
-    public byte[] Photo { get; set; }
     public List<QueryProjectDto> Projects { get; set; }
     public DateTime Created { get; protected set; }
     public DateTime LastModified { get; protected set; }

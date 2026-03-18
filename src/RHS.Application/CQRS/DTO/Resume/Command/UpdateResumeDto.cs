@@ -1,6 +1,5 @@
 ﻿using FluentValidation;
 using RHS.Domain.Common;
-using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Application.CQRS.DTO.Resume.Command;
 
@@ -8,7 +7,7 @@ public record UpdateResumeDto
 {
     public UpdateResumeDto(Guid id, string introduction, string firstName, string lastName, 
         string street, string zipCode, string city, 
-        string email, string gitHubLink, string linkedInLink, byte[] photo, DateTime created, DateTime lastModified)
+        string email, string gitHubLink, string linkedInLink, DateTime created, DateTime lastModified)
     {
         Id = id;
         
@@ -21,7 +20,6 @@ public record UpdateResumeDto
         Email = email;
         GitHubLink = gitHubLink;
         LinkedInLink = linkedInLink;
-        Photo = photo;
         
         Created = created;
         LastModified = lastModified;
@@ -39,7 +37,6 @@ public record UpdateResumeDto
     public string Email { get; set; }
     public string GitHubLink { get; set; }
     public string LinkedInLink { get; set; }
-    public byte[] Photo { get; set; }
     public DateTime Created { get; protected set; }
     public DateTime LastModified { get; protected set; }
 
@@ -47,17 +44,16 @@ public record UpdateResumeDto
     {
         public Validator()
         {
-            RuleFor(x => x.Id).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(Id)).Code);
-            RuleFor(x => x.Introduction).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Introduction)).Code);
-            RuleFor(x => x.FirstName).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(FirstName)).Code);
-            RuleFor(x => x.LastName).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(LastName)).Code);
-            RuleFor(x => x.Street).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Street)).Code);
-            RuleFor(x => x.ZipCode).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ZipCode)).Code);
-            RuleFor(x => x.City).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(City)).Code);
-            RuleFor(x => x.Email).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Email)).Code);
-            RuleFor(x => x.Photo).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(Photo)).Code);
-            RuleFor(x => x.Created).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(Created)).Code);
-            RuleFor(x => x.LastModified).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(LastModified)).Code);
+            RuleFor(x => x.Id).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Id)).Message);
+            RuleFor(x => x.Introduction).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Introduction)).Message);
+            RuleFor(x => x.FirstName).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(FirstName)).Message);
+            RuleFor(x => x.LastName).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(LastName)).Message);
+            RuleFor(x => x.Street).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Street)).Message);
+            RuleFor(x => x.ZipCode).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ZipCode)).Message);
+            RuleFor(x => x.City).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(City)).Message);
+            RuleFor(x => x.Email).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Email)).Message);
+            RuleFor(x => x.Created).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Created)).Message);
+            RuleFor(x => x.LastModified).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(LastModified)).Message);
         }
     }
 }

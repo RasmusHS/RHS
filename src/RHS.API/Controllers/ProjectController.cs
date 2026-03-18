@@ -4,11 +4,12 @@ using RHS.Application.CQRS.Command.Project;
 using RHS.Application.CQRS.DTO.Project.Command;
 using RHS.Application.CQRS.Query.Project;
 using RHS.Application.Data;
+using RHS.Domain.Project.ValueObjects;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.API.Controllers;
 
-[Route("api/project")]
+[Route("api/projects")]
 [ApiController]
 public class ProjectController : BaseController
 {
@@ -21,8 +22,8 @@ public class ProjectController : BaseController
 
     [Authorize]
     [HttpPost]
-    [Route("createProject")]
-    public async Task<IActionResult> CreateProject(CreateProjectDto request)
+    [Route("postProject")]
+    public async Task<IActionResult> PostProject(CreateProjectDto request)
     {
         CreateProjectDto.Validator validator = new CreateProjectDto.Validator();
         var result = await validator.ValidateAsync(request);
@@ -69,8 +70,8 @@ public class ProjectController : BaseController
 
     [Authorize]
     [HttpPut]
-    [Route("updateProject")]
-    public async Task<IActionResult> UpdateProject(UpdateProjectDto request)
+    [Route("putProject")]
+    public async Task<IActionResult> PutProject(UpdateProjectDto request)
     {
         UpdateProjectDto.Validator validator = new UpdateProjectDto.Validator();
         var result = await validator.ValidateAsync(request);

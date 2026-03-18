@@ -9,7 +9,7 @@ using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.API.Controllers;
 
-[Route("api/resume")]
+[Route("api/resumes")]
 [ApiController]
 public class ResumeController : BaseController
 {
@@ -22,8 +22,8 @@ public class ResumeController : BaseController
     
     [Authorize]
     [HttpPost]
-    [Route("createResume")]
-    public async Task<IActionResult> CreateResume(CreateResumeDto request)
+    [Route("postResume")]
+    public async Task<IActionResult> PostResume(CreateResumeDto request)
     {
         bool hasProjects = request.Projects != null && request.Projects.Any();
         CreateResumeDto.Validator validator = new CreateResumeDto.Validator(hasProjects);
@@ -98,8 +98,8 @@ public class ResumeController : BaseController
 
     [Authorize]
     [HttpPut]
-    [Route("updateResume")]
-    public async Task<IActionResult> UpdateResume(UpdateResumeDto request)
+    [Route("putResume")]
+    public async Task<IActionResult> PutResume(UpdateResumeDto request)
     {
         UpdateResumeDto.Validator validator = new UpdateResumeDto.Validator();
         var result = await validator.ValidateAsync(request);

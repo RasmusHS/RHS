@@ -1,4 +1,4 @@
-﻿using RHS.Domain.Resume.Entities;
+﻿using RHS.Domain.Project;
 
 namespace RHS.Application.Data.Infrastructure;
 

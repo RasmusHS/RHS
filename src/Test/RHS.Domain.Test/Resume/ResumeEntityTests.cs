@@ -1,7 +1,7 @@
 ﻿using Helpers;
 using RHS.Domain.Common.ValueObjects;
+using RHS.Domain.Project;
 using RHS.Domain.Resume;
-using RHS.Domain.Resume.Entities;
 using RHS.Domain.Resume.ValueObjects;
 using Assert = Xunit.Assert;
 

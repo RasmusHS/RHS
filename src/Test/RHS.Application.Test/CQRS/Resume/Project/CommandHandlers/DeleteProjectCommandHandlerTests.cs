@@ -3,7 +3,7 @@ using Moq;
 using RHS.Application.CQRS.Resume.Project.Command;
 using RHS.Application.CQRS.Resume.Project.Command.Handlers;
 using RHS.Application.Data.Infrastructure;
-using RHS.Domain.Resume.ValueObjects;
+using RHS.Domain.Project.ValueObjects;
 using Assert = Xunit.Assert;
 
 namespace RHS.Application.Test.CQRS.Resume.Project.CommandHandlers;

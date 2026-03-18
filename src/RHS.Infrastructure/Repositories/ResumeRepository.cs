@@ -19,35 +19,50 @@ public class ResumeRepository : IResumeRepository
 
     public async Task<ResumeEntity> AddAsync(ResumeEntity entity, CancellationToken cancellationToken = default)
     {
-        await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
-
-        if (entity.Projects.Any())
+        //await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await using var transaction = await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        try
         {
-            await _dbContext.Resumes.AddAsync(entity, cancellationToken);
-            await _dbContext.Projects.AddRangeAsync(entity.Projects, cancellationToken);
-            Save(cancellationToken);
-            
-            await _dbContext.Database.CommitTransactionAsync(cancellationToken);
-            
-            return await Task.FromResult((ResumeEntity)entity);
+            if (entity.Projects.Any())
+            {
+                await _dbContext.Resumes.AddAsync(entity, cancellationToken);
+                await _dbContext.Projects.AddRangeAsync(entity.Projects, cancellationToken);
+                await _dbContext.ProjectMedia.AddRangeAsync(entity.Projects.SelectMany(p => p.ProjectMedia), cancellationToken);
+            }
+            else
+            {
+                await _dbContext.Resumes.AddAsync(entity, cancellationToken);
+            }
+
+            await _dbContext.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            return entity;
         }
-        
-        await _dbContext.Resumes.AddAsync(entity, cancellationToken);
-        Save(cancellationToken);
-        
-        await _dbContext.Database.CommitTransactionAsync(cancellationToken);
-        
-        return await Task.FromResult((ResumeEntity)entity);
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw;
+        }
     }
 
     public async Task<IEnumerable<ResumeEntity>> AddRangeAsync(List<ResumeEntity> entities, CancellationToken cancellationToken = default)
     {
-        await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
-        await _dbContext.Resumes.AddRangeAsync(entities, cancellationToken);
-        Save(cancellationToken);
-        await _dbContext.Database.CommitTransactionAsync(cancellationToken);
-        
-        return await Task.FromResult((IEnumerable<ResumeEntity>)entities);
+        //await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        await using var transaction = await _dbContext.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, cancellationToken);
+        try
+        {
+            await _dbContext.Resumes.AddRangeAsync(entities, cancellationToken);
+            await _dbContext.SaveChangesAsync(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+
+            return entities;
+        }
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+            throw;
+        }
     }
     
     public async Task<ResumeEntity> GetByIdAsync(object id)

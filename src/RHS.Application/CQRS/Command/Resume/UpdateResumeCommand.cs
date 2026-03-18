@@ -1,27 +1,23 @@
-﻿using RHS.Application.CQRS.Resume.Project.Command;
+﻿using RHS.Application.CQRS.DTO.Resume.Command;
 using RHS.Application.Data;
+using RHS.Domain.Common.ValueObjects;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Application.CQRS.Command.Resume;
 
-public class UpdateResumeCommand : ICommand
+public class UpdateResumeCommand : ICommand<ResumeResponseDto>
 {
-    public UpdateResumeCommand(ResumeId id, string introduction, string firstName, string lastName, 
-        string street, string zipCode, string city, 
-        string email, string gitHubLink, string linkedInLink, 
-        byte[] photo, DateTime created, DateTime lastModified)
+    public UpdateResumeCommand(ResumeId id, string introduction, FullName fullName, 
+        Address address, Email email, string gitHubLink, string linkedInLink, 
+        DateTime created, DateTime lastModified)
     {
         Id = id;
         Introduction = introduction;
-        FirstName = firstName;
-        LastName = lastName;
-        Street = street;
-        ZipCode = zipCode;
-        City = city;
+        FullName = fullName;
+        Address = address;
         Email = email;
         GitHubLink = gitHubLink;
         LinkedInLink = linkedInLink;
-        Photo = photo;
         
         Created = created;
         LastModified = lastModified;
@@ -31,15 +27,11 @@ public class UpdateResumeCommand : ICommand
     
     public ResumeId Id { get; set; }
     public string Introduction { get; set; }
-    public string FirstName { get; set; }
-    public string LastName { get; set; }
-    public string Street { get; set; }
-    public string ZipCode { get; set; }
-    public string City { get; set; }
-    public string Email { get; set; }
+    public FullName FullName { get; set; }
+    public Address Address { get; set; }
+    public Email Email { get; set; }
     public string GitHubLink { get; set; }
     public string LinkedInLink { get; set; }
-    public byte[] Photo { get; set; }
     public DateTime Created { get; set; }
     public DateTime LastModified { get; set; }
 }

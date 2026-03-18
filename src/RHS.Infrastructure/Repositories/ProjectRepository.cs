@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using RHS.Application.Data;
 using RHS.Application.Data.Infrastructure;
-using RHS.Domain.Resume.Entities;
+using RHS.Domain.Project;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Infrastructure.Repositories;

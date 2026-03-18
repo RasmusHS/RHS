@@ -1,5 +1,5 @@
-﻿using EnsureThat;
-using RHS.Domain.Common;
+﻿using RHS.Domain.Common;
+using RHS.Domain.Common.ValueObjects;
 
 namespace RHS.Domain.Resume.ValueObjects;
 
@@ -18,10 +18,17 @@ public class FullName : ValueObject
 
     public static Result<FullName> Create(string firstName, string lastName)
     {
-        Ensure.That(firstName, nameof(firstName)).IsNotNullOrEmpty();
-        Ensure.That(lastName, nameof(lastName)).IsNotNullOrEmpty();
-        
-        return Result.Ok<FullName>(new FullName(firstName, lastName));
+        List<Error> errors = new List<Error>();
+
+        if (string.IsNullOrWhiteSpace(firstName))
+            errors.Add(Errors.General.ValueIsRequired(nameof(firstName)));
+        if (string.IsNullOrWhiteSpace(lastName))
+            errors.Add(Errors.General.ValueIsRequired(nameof(lastName)));
+
+        if (errors.Any())
+            return Result.Fail<FullName>(errors);
+        else
+            return Result.Ok<FullName>(new FullName(firstName, lastName));
     }
     
     protected override IEnumerable<object> GetEqualityComponents()

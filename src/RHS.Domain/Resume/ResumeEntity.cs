@@ -1,18 +1,17 @@
-﻿using EnsureThat;
-using RHS.Domain.Common;
+﻿using RHS.Domain.Common;
 using RHS.Domain.Common.ValueObjects;
-using RHS.Domain.Resume.Entities;
+using RHS.Domain.Project;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Domain.Resume;
 
-public sealed class ResumeEntity : AggregateRoot<ResumeId>
+public sealed class ResumeEntity : Entity<ResumeId>
 {
     // Constructors
     internal ResumeEntity() { } // For ORM
 
     private ResumeEntity(ResumeId id, string introduction, FullName fullName, Address address, Email email, 
-        string gitHubLink, string linkedInLink, byte[] photo)
+        string gitHubLink, string linkedInLink)
         : base(id)
     {
         Id = id;
@@ -22,60 +21,81 @@ public sealed class ResumeEntity : AggregateRoot<ResumeId>
         Email = email;
         GitHubLink = gitHubLink;
         LinkedInLink = linkedInLink;
-        Photo = photo;
         
         Created = DateTime.UtcNow;
         LastModified = DateTime.UtcNow;
     }
 
     public static Result<ResumeEntity> Create(string introduction, FullName fullName, Address address, 
-        Email email, string gitHubLink, string linkedInLink, byte[] photo)
+        Email email, string gitHubLink, string linkedInLink)
     {
-        Ensure.That(introduction, nameof(introduction)).IsNotNullOrEmpty();
-        Ensure.That(fullName, nameof(fullName)).IsNotNull();
-        Ensure.That(address, nameof(address)).IsNotNull();
-        Ensure.That(email, nameof(email)).IsNotNull();
-        Ensure.That(gitHubLink, nameof(gitHubLink)).IsNotNullOrEmpty();
-        Ensure.That(linkedInLink, nameof(linkedInLink)).IsNotNullOrEmpty();
-        Ensure.That(photo, nameof(photo)).IsNotNull();
-        
-        return Result.Ok<ResumeEntity>(new ResumeEntity(ResumeId.Create().Value, introduction, fullName, address, email, gitHubLink, linkedInLink, photo));
+        List<Error> errors = new List<Error>();
+
+        if (string.IsNullOrWhiteSpace(introduction))
+            errors.Add(Errors.General.ValueIsRequired(nameof(introduction)));
+        if (string.IsNullOrWhiteSpace(gitHubLink))
+            errors.Add(Errors.General.ValueIsRequired(nameof(gitHubLink)));
+        if (string.IsNullOrWhiteSpace(linkedInLink))
+            errors.Add(Errors.General.ValueIsRequired(nameof(linkedInLink)));
+        // Value objects will/should validate themselves
+
+        if (errors.Any())
+            return Result.Fail<ResumeEntity>(errors);
+        else
+            return Result.Ok<ResumeEntity>(new ResumeEntity(ResumeId.Create().Value, introduction, fullName, address, email, gitHubLink, linkedInLink));
     }
 
-    public void AddProject(ProjectEntity project)
+    public void AddProject(ProjectEntity project) // Consider removing
     {
-        Ensure.That(project, nameof(project)).IsNotNull();
+        List<Error> errors = new List<Error>();
+        // Value objects will/should validate themselves
+
         _projects.Add(project);
     }
 
-    public void AddRangeProjects(List<ProjectEntity> projects)
+    public Result AddRangeProjects(List<ProjectEntity> projects)
     {
-        Ensure.That(projects, nameof(projects)).IsNotNull();
+        List<Error> errors = new List<Error>();
+
+        if (projects.Count == 0)
+            errors.Add(Errors.General.ValueIsRequired(nameof(projects)));
+        // Value objects will/should validate themselves
+
+        if (errors.Any())
+            return Result.Fail(errors);
+            //throw new ArgumentException(string.Join("; ", errors.Select(e => e.Code), errors.Select(e => e.Message), errors.Select(e => e.StatusCode)));
+
         _projects.AddRange(projects);
+
+        return Result.Ok();
     }
     
-    public void Update(string introduction, string firstName, string lastName, string street, string zipCode, string city, string email, string gitHubLink, string linkedInLink, byte[] photo)
+    public Result Update(string introduction, FullName fullName, Address address, Email email, string gitHubLink, string linkedInLink)
     {
-        Ensure.That(introduction, nameof(introduction)).IsNotNullOrEmpty();
-        Ensure.That(firstName, nameof(firstName)).IsNotNullOrEmpty();
-        Ensure.That(lastName, nameof(lastName)).IsNotNullOrEmpty();
-        Ensure.That(street, nameof(street)).IsNotNullOrEmpty();
-        Ensure.That(zipCode, nameof(zipCode)).IsNotNullOrEmpty();
-        Ensure.That(city, nameof(city)).IsNotNullOrEmpty();
-        Ensure.That(email, nameof(email)).IsNotNullOrEmpty();
-        Ensure.That(gitHubLink, nameof(gitHubLink)).IsNotNullOrEmpty();
-        Ensure.That(linkedInLink, nameof(linkedInLink)).IsNotNullOrEmpty();
-        Ensure.That(photo, nameof(photo)).IsNotNull();
-        
+        List<Error> errors = new List<Error>();
+
+        if (string.IsNullOrWhiteSpace(introduction))
+            errors.Add(Errors.General.ValueIsRequired(nameof(introduction)));
+        if (string.IsNullOrWhiteSpace(gitHubLink))
+            errors.Add(Errors.General.ValueIsRequired(nameof(gitHubLink)));
+        if (string.IsNullOrWhiteSpace(linkedInLink))
+            errors.Add(Errors.General.ValueIsRequired(nameof(linkedInLink)));
+        // Value objects will/should validate themselves
+
+        if (errors.Any())
+            return Result.Fail(errors);
+            //throw new ArgumentException(string.Join("; ", errors.Select(e => e.Code), errors.Select(e => e.Message), errors.Select(e => e.StatusCode)));
+
         Introduction = introduction;
-        FullName = FullName.Create(firstName, lastName).Value;
-        Address = Address.Create(street, zipCode, city).Value;
-        Email = Email.Create(email).Value;
+        FullName = fullName;
+        Address = address;
+        Email = email;
         GitHubLink = gitHubLink;
         LinkedInLink = linkedInLink;
-        Photo = photo;
         
         LastModified = DateTime.UtcNow;
+
+        return Result.Ok();
     }
     
     // Properties
@@ -85,9 +105,8 @@ public sealed class ResumeEntity : AggregateRoot<ResumeId>
     public Email Email { get; private set; }
     public string GitHubLink { get; private set; }
     public string LinkedInLink { get; private set; }
-    public byte[] Photo { get; private set; }
     
-    // Aggregate members - Navigation properties
+    // Navigation properties
     private readonly List<ProjectEntity> _projects = new();
     public IReadOnlyList<ProjectEntity> Projects => _projects.AsReadOnly(); // one-to-many
 }

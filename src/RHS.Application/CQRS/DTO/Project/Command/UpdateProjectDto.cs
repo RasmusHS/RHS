@@ -1,12 +1,12 @@
 ﻿using FluentValidation;
+using RHS.Application.CQRS.DTO.Project.ProjectMedia.Command;
 using RHS.Domain.Common;
-using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Application.CQRS.DTO.Project.Command;
 
 public record UpdateProjectDto 
 {
-    public UpdateProjectDto(Guid id, Guid resumeId, string projectTitle, string description, string projectUrl, byte[] demoGif, bool isFeatured, DateTime created, DateTime lastModified)
+    public UpdateProjectDto(Guid id, Guid resumeId, string projectTitle, string description, string projectUrl, bool isFeatured, List<UpdateProjectMediaDto> media, DateTime created, DateTime lastModified)
     {
         Id = id;
         ResumeId = resumeId;
@@ -14,9 +14,9 @@ public record UpdateProjectDto
         ProjectTitle = projectTitle;
         Description = description;
         ProjectUrl = projectUrl;
-        DemoGif = demoGif;
         IsFeatured = isFeatured;
-        
+        Media = media;
+
         Created = created;
         LastModified = lastModified;
     }
@@ -28,8 +28,8 @@ public record UpdateProjectDto
     public string ProjectTitle { get; set; }
     public string Description { get; set; }
     public string ProjectUrl { get; set; }
-    public byte[] DemoGif { get; set; }
     public bool IsFeatured { get; set; }
+    public List<UpdateProjectMediaDto> Media { get; set; }
     public DateTime Created { get; protected set; }
     public DateTime LastModified { get; protected set; }
 
@@ -37,12 +37,12 @@ public record UpdateProjectDto
     {
         public Validator()
         {
-            RuleFor(x => x.Id).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(Id)).Code);
-            RuleFor(x => x.ResumeId).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(ResumeId)).Code);
-            RuleFor(x => x.ProjectTitle).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ProjectTitle)).Code);
-            RuleFor(x => x.Description).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Description)).Code);
-            RuleFor(x => x.ProjectUrl).NotNull().NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ProjectUrl)).Code);
-            RuleFor(x => x.DemoGif).NotNull().WithMessage(Errors.General.ValueIsRequired(nameof(DemoGif)).Code);
+            RuleFor(x => x.Id).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Id)).Message);
+            RuleFor(x => x.ResumeId).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ResumeId)).Message);
+            RuleFor(x => x.ProjectTitle).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ProjectTitle)).Message);
+            RuleFor(x => x.Description).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(Description)).Message);
+            RuleFor(x => x.ProjectUrl).NotEmpty().WithMessage(Errors.General.ValueIsRequired(nameof(ProjectUrl)).Message);
+            RuleForEach(x => x.Media).SetValidator(new UpdateProjectMediaDto.Validator());
         }
     }
 }

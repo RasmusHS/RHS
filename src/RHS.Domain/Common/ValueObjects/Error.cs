@@ -16,10 +16,12 @@ public class Error : ValueObject
     protected override IEnumerable<object> GetEqualityComponents()
     {
         yield return Code;
+        yield return Message;
+        yield return StatusCode;
     }
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Code);
+        return HashCode.Combine(Code, Message, StatusCode);
     }
 }

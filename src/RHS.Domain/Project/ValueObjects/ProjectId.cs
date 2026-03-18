@@ -1,6 +1,6 @@
 ﻿using RHS.Domain.Common;
 
-namespace RHS.Domain.Resume.ValueObjects;
+namespace RHS.Domain.Project.ValueObjects;
 
 public sealed class ProjectId : ValueObject
 {

@@ -1,7 +1,6 @@
 ﻿using RHS.Application.Data;
 using RHS.Application.Data.Infrastructure;
 using RHS.Domain.Common;
-using RHS.Domain.Resume.Entities;
 
 namespace RHS.Application.CQRS.Command.Resume.Handlers;
 

@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RHS.Domain.Resume.Entities;
-using RHS.Domain.Resume.ValueObjects;
+using RHS.Domain.Project;
+using RHS.Domain.Project.ValueObjects;
 
 namespace RHS.Persistence.Configs.Resume;
 

@@ -1,11 +1,13 @@
-﻿using RHS.Application.Data;
+﻿using RHS.Application.CQRS.DTO.Project.Command;
+using RHS.Application.Data;
+using RHS.Domain.Project.ValueObjects;
 using RHS.Domain.Resume.ValueObjects;
 
 namespace RHS.Application.CQRS.Command.Project;
 
-public class UpdateProjectCommand : ICommand
+public class UpdateProjectCommand : ICommand<ProjectResponseDto>
 {
-    public UpdateProjectCommand(ProjectId id, ResumeId resumeId, string projectTitle, string description, string projectUrl, byte[] demoGif, bool isFeatured, DateTime created, DateTime lastModified)
+    public UpdateProjectCommand(ProjectId id, ResumeId resumeId, string projectTitle, string description, string projectUrl, bool isFeatured, DateTime created, DateTime lastModified)
     {
         Id = id;
         ResumeId = resumeId;
@@ -13,7 +15,6 @@ public class UpdateProjectCommand : ICommand
         ProjectTitle = projectTitle;
         Description = description;
         ProjectUrl = projectUrl;
-        DemoGif = demoGif;
         IsFeatured = isFeatured;
         
         Created = created;
@@ -27,7 +28,6 @@ public class UpdateProjectCommand : ICommand
     public string ProjectTitle { get; set; }
     public string Description { get; set; }
     public string ProjectUrl { get; set; }
-    public byte[] DemoGif { get; set; }
     public bool IsFeatured { get; set; }
     public DateTime Created { get; set; }
     public DateTime LastModified { get; set; }

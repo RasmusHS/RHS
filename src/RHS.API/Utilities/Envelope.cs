@@ -1,4 +1,6 @@
-﻿namespace RHS.API.Utilities;
+﻿using System.Text.Json.Serialization;
+
+namespace RHS.API.Utilities;
 
 public class Envelope : Envelope<string>
 {
@@ -24,13 +26,25 @@ public class Envelope : Envelope<string>
 
 public class Envelope<T>
 {
+    [JsonPropertyName("result")]
     public T Result { get; }
+
+    [JsonPropertyName("errorMessage")]
     public string ErrorMessage { get; }
+
+    [JsonPropertyName("timeGenerated")]
     public DateTime TimeGenerated { get; set; }
+
     protected internal Envelope(T result, string errorMessage)
     {
         this.Result = result;
         this.ErrorMessage = errorMessage;
         this.TimeGenerated = DateTime.UtcNow;
+    }
+
+    // Parameterless constructor required for JSON deserialization
+    public Envelope()
+    {
+        TimeGenerated = DateTime.UtcNow;
     }
 }

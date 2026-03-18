@@ -1,5 +1,5 @@
 ﻿using RHS.Application.Data;
-using RHS.Domain.Resume.ValueObjects;
+using RHS.Domain.Project.ValueObjects;
 
 namespace RHS.Application.CQRS.Command.Project;
 
