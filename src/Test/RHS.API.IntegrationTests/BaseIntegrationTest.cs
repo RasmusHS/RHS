@@ -11,8 +11,6 @@ public abstract class BaseIntegrationTest : IClassFixture<RHSWebApplicationFacto
     private readonly RHSWebApplicationFactory _factory;
     protected readonly ISender Sender;
     protected readonly ApplicationDbContext DbContext;
-    //private static bool _databaseInitialized;
-    //private static readonly object _lock = new object();
 
     protected BaseIntegrationTest(RHSWebApplicationFactory factory)
     {
@@ -21,19 +19,6 @@ public abstract class BaseIntegrationTest : IClassFixture<RHSWebApplicationFacto
         Sender = _scope.ServiceProvider.GetRequiredService<ISender>();
         DbContext = _scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         InitializeDatabaseAsync().GetAwaiter().GetResult();
-        //DbContext.Database.EnsureCreated();
-        // Only create database once for all tests
-        //lock (_lock)
-        //{
-        //    if (!_databaseInitialized)
-        //    {
-        //        DbContext.Database.EnsureCreated();
-        //        _databaseInitialized = true;
-        //    }
-        //}
-
-        // Clean data between tests instead of recreating database
-        //CleanDatabase();
     }
 
     private async Task InitializeDatabaseAsync()
@@ -49,7 +34,7 @@ public abstract class BaseIntegrationTest : IClassFixture<RHSWebApplicationFacto
     {
         // Remove all data from tables
         DbContext.Projects.RemoveRange(DbContext.Projects);
-        DbContext.Resumes.RemoveRange(DbContext.Resumes);
+        //DbContext.Resumes.RemoveRange(DbContext.Resumes); //TODO: Change Resumes to Profile
 
         await DbContext.SaveChangesAsync();
     }

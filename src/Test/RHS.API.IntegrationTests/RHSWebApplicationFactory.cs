@@ -11,7 +11,7 @@ namespace RHS.API.IntegrationTests;
 
 public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly MsSqlContainer _dbContainer = new MsSqlBuilder()
+    private readonly MsSqlContainer _dbContainer = new MsSqlBuilder() //TODO: Change to Postgres
         .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
         .WithName($"rhs_dev.db{Guid.NewGuid():N}") 
         .WithPassword("yourStrong(!)Password")
@@ -70,10 +70,6 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
     public Task InitializeAsync()
     {
         return _dbContainer.StartAsync();
-
-        //var migrationSql = await File.ReadAllTextAsync(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Migrations", "db_migration.sql"));
-
-        //await _dbContainer.ExecScriptAsync(migrationSql);
     }
     
     public new Task DisposeAsync() => Task.CompletedTask;
