@@ -1,22 +1,18 @@
 ﻿using EnsureThat;
-using RHS.Domain.Common;
-using RHS.Domain.Common.ValueObjects;
-using RHS.Domain.Resume.Entities;
-using RHS.Domain.Resume.ValueObjects;
 
-namespace RHS.Domain.Resume;
+namespace RHS.Domain.Portfolio;
 
-public sealed class ResumeEntity : AggregateRoot<ResumeId>
+public sealed class ProfileEntity 
 {
     // Constructors
-    internal ResumeEntity() { } // For ORM
+    internal ProfileEntity() { } // For ORM
 
-    private ResumeEntity(ResumeId id, string introduction, FullName fullName, Address address, Email email, 
+    private ProfileEntity(ResumeId id, string introduction, FullName fullName, Address address, Email email, 
         string gitHubLink, string linkedInLink, byte[] photo)
         : base(id)
     {
         Id = id;
-        Introduction = introduction;
+        Introduction = introduction; 
         FullName = fullName;
         Address = address;
         Email = email;
@@ -28,7 +24,7 @@ public sealed class ResumeEntity : AggregateRoot<ResumeId>
         LastModified = DateTime.UtcNow;
     }
 
-    public static Result<ResumeEntity> Create(string introduction, FullName fullName, Address address, 
+    public static Result<ProfileEntity> Create(string introduction, FullName fullName, Address address, 
         Email email, string gitHubLink, string linkedInLink, byte[] photo)
     {
         Ensure.That(introduction, nameof(introduction)).IsNotNullOrEmpty();
@@ -39,7 +35,7 @@ public sealed class ResumeEntity : AggregateRoot<ResumeId>
         Ensure.That(linkedInLink, nameof(linkedInLink)).IsNotNullOrEmpty();
         Ensure.That(photo, nameof(photo)).IsNotNull();
         
-        return Result.Ok<ResumeEntity>(new ResumeEntity(ResumeId.Create().Value, introduction, fullName, address, email, gitHubLink, linkedInLink, photo));
+        return Result.Ok<ProfileEntity>(new ProfileEntity(ResumeId.Create().Value, introduction, fullName, address, email, gitHubLink, linkedInLink, photo));
     }
 
     public void AddProject(ProjectEntity project)

@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using RHS.Application.Data;
 
 namespace RHS.Persistence;
 
@@ -11,15 +10,15 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddDbContext<ApplicationDbContext>(options =>
+        services.AddDbContext<PortfolioDbContext>(options =>
         {
             options
-                .UseSqlServer(configuration.GetConnectionString("DefaultConnection"))
-                .UseSnakeCaseNamingConvention();
+                .UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
+                .UseCamelCaseNamingConvention();
         });
 
-        services.AddScoped<IApplicationDbContext>(provider =>
-            provider.GetRequiredService<ApplicationDbContext>());
+        services.AddScoped(provider =>
+            provider.GetRequiredService<PortfolioDbContext>());
         
         return services;
     }

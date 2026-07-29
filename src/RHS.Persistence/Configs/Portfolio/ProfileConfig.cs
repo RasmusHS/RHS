@@ -1,14 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RHS.Domain.Common.ValueObjects;
-using RHS.Domain.Resume;
-using RHS.Domain.Resume.ValueObjects;
+using RHS.Domain.Portfolio;
 
 namespace RHS.Persistence.Configs.Resume;
 
-public class ResumeConfig : IEntityTypeConfiguration<ResumeEntity>
+public class ProfileConfig : IEntityTypeConfiguration<ProfileEntity>
 {
-    public void Configure(EntityTypeBuilder<ResumeEntity> builder)
+    public void Configure(EntityTypeBuilder<ProfileEntity> builder)
     {
         builder.HasKey(r => r.Id);
         builder.Property(r => r.Id).HasConversion(

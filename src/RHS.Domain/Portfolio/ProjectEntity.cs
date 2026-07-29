@@ -1,10 +1,8 @@
 ﻿using EnsureThat;
-using RHS.Domain.Common;
-using RHS.Domain.Resume.ValueObjects;
 
-namespace RHS.Domain.Resume.Entities;
+namespace RHS.Domain.Portfolio;
 
-public sealed class ProjectEntity : Entity<ProjectId>
+public sealed class ProjectEntity 
 {
     internal ProjectEntity() { } // For ORM
 
@@ -59,5 +57,5 @@ public sealed class ProjectEntity : Entity<ProjectId>
     public bool IsFeatured { get; private set; }
     
     // navigation properties
-    public ResumeEntity ResumeEntity { get; private set; }
+    public ProfileEntity ResumeEntity { get; private set; }
 }

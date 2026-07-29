@@ -29,14 +29,14 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
         builder.ConfigureTestServices(services =>
         {
             var descriptor = services
-                .SingleOrDefault(s => s.ServiceType == typeof(DbContextOptions<ApplicationDbContext>));
+                .SingleOrDefault(s => s.ServiceType == typeof(DbContextOptions<PortfolioDbContext>));
 
             if (descriptor != null)
             {
                 services.Remove(descriptor);
             }
 
-            services.AddDbContext<ApplicationDbContext>(options =>
+            services.AddDbContext<PortfolioDbContext>(options =>
             {
                 options
                     .UseSqlServer(_dbContainer.GetConnectionString() + ";Database=rhs_dev.db")
@@ -47,7 +47,7 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
         });
     }
 
-    public async Task EnsureDatabaseCreatedAsync(ApplicationDbContext context)
+    public async Task EnsureDatabaseCreatedAsync(PortfolioDbContext context)
     {
         if (!_databaseInitialized)
         {

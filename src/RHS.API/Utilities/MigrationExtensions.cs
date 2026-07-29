@@ -9,7 +9,7 @@ public static class MigrationExtensions
     {
         using var scope = app.Services.CreateScope();
 
-        var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+        var dbContext = scope.ServiceProvider.GetRequiredService<PortfolioDbContext>();
 
         dbContext.Database.Migrate();
     }

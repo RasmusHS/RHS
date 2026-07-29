@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using RHS.Domain.Resume.Entities;
-using RHS.Domain.Resume.ValueObjects;
+using RHS.Domain.Portfolio;
 
 namespace RHS.Persistence.Configs.Resume;
 
