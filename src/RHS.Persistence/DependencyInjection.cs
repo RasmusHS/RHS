@@ -14,12 +14,12 @@ public static class DependencyInjection
         {
             options
                 .UseNpgsql(configuration.GetConnectionString("DefaultConnection"))
-                .UseCamelCaseNamingConvention();
+                .UseSnakeCaseNamingConvention();
         });
 
         services.AddScoped(provider =>
             provider.GetRequiredService<PortfolioDbContext>());
-        
+
         return services;
     }
 }

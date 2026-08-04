@@ -1,13 +1,11 @@
+using RHS.API.Endpoints.Portfolio.Profile;
+using RHS.API.Endpoints.Portfolio.Project;
 using RHS.API.Utilities;
-using RHS.Application;
-using RHS.Infrastructure;
 using RHS.Persistence;
 
 Console.WriteLine("API starting...");
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -16,8 +14,6 @@ builder.Services.AddSwaggerGen();
 // Add-Migration
 // Name: Initial
 builder.Services.AddPersistence(builder.Configuration);
-builder.Services.AddApplication();
-builder.Services.AddInfrastructure();
 
 var app = builder.Build();
 
@@ -29,18 +25,17 @@ if (app.Environment.IsDevelopment())
     app.ApplyMigrations(); // Automatically apply migrations at startup in development
 }
 
-// Register exception handling middleware 
-app.UseMiddleware<ExceptionHandler>();
-
 app.UseHttpsRedirection();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
-app.MapControllers();
+// Map endpoints
+app.MapGetProfileRoutes();
+app.MapGetProjectRoutes();
 
-Console.WriteLine("API started successfully.");
+//Console.WriteLine("API started successfully.");
 app.Run();
 
 public partial class Program { }

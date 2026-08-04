@@ -1,14 +1,15 @@
 services:
   rhs_dev.db:
-    image: mcr.microsoft.com/mssql/server:2022-latest
+    image: postgres:latest
     container_name: rhs_dev.db
     environment:
-      - ACCEPT_EULA: "Y"
-      - SA_PASSWORD: "yourStrong(!)Password"
+      - POSTGRES_DB=rhs_dev
+      - POSTGRES_USER=rhs_dev
+      - POSTGRES_PASSWORD=postgres
     ports:
-      - "1433:1433"
+      - "5432:5432"
     volumes:
-      - ./.containers/db:/var/lib/mssql/data
+      - ./.containers/db:/var/lib/postgresql/data
 
   rhs.api:
     ports:

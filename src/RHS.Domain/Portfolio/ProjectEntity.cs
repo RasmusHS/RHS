@@ -1,61 +1,50 @@
-﻿using EnsureThat;
+﻿namespace RHS.Domain.Portfolio;
 
-namespace RHS.Domain.Portfolio;
-
-public sealed class ProjectEntity 
+public sealed class ProjectEntity
 {
     internal ProjectEntity() { } // For ORM
 
-    private ProjectEntity(ProjectId id, ResumeId resumeId, string projectTitle, string description, string projectUrl, byte[] demoGif, bool isFeatured) : base(id)
+    private ProjectEntity(Guid id, Guid profileId, string title, string description, string url, string demoGifPath, bool isFeatured)
     {
         Id = id;
-        ResumeId = resumeId;
-        ProjectTitle = projectTitle;
+        ProfileId = profileId;
+        Title = title;
         Description = description;
-        ProjectUrl = projectUrl;
-        DemoGif = demoGif;
+        Url = url;
+        DemoGifPath = demoGifPath;
         IsFeatured = isFeatured;
-        
+
         Created = DateTime.UtcNow;
         LastModified = DateTime.UtcNow;
     }
-    
-    public static Result<ProjectEntity> Create(ResumeId resumeId, string projectTitle, string description, string projectUrl, byte[] demoGif, bool isFeatured)
+
+    public static ProjectEntity Create(Guid profileId, string title, string description, string url, string demoGifPath, bool isFeatured)
     {
-        Ensure.That(resumeId, nameof(resumeId)).IsNotNull();
-        Ensure.That(projectTitle, nameof(projectTitle)).IsNotNullOrEmpty();
-        Ensure.That(description, nameof(description)).IsNotNullOrEmpty();
-        Ensure.That(projectUrl, nameof(projectUrl)).IsNotNullOrEmpty();
-        Ensure.That(demoGif, nameof(demoGif)).IsNotNull();
-        
-        return Result.Ok<ProjectEntity>(new ProjectEntity(ProjectId.Create(), resumeId, projectTitle, description, projectUrl, demoGif, isFeatured));
+        return new ProjectEntity(Guid.NewGuid(), profileId, title, description, url, demoGifPath, isFeatured);
     }
 
-    public void Update(ResumeId resumeId, string projectTitle, string description, string projectUrl, byte[] demoGif, bool isFeatured)
+    public void Update(Guid profileId, string title, string description, string url, string demoGifPath, bool isFeatured)
     {
-        Ensure.That(resumeId, nameof(resumeId)).IsNotNull();
-        Ensure.That(projectTitle, nameof(projectTitle)).IsNotNullOrEmpty();
-        Ensure.That(description, nameof(description)).IsNotNullOrEmpty();
-        Ensure.That(projectUrl, nameof(projectUrl)).IsNotNullOrEmpty();
-        Ensure.That(demoGif, nameof(demoGif)).IsNotNull();
-        
-        ResumeId = resumeId;
-        ProjectTitle = projectTitle;
+        ProfileId = profileId;
+        Title = title;
         Description = description;
-        ProjectUrl = projectUrl;
-        DemoGif = demoGif;
+        Url = url;
+        DemoGifPath = demoGifPath;
         IsFeatured = isFeatured;
-        
+
         LastModified = DateTime.UtcNow;
     }
-    
-    public ResumeId ResumeId { get; private set; }
-    public string ProjectTitle { get; private set; }
+
+    public Guid Id { get; private set; }
+    public Guid ProfileId { get; private set; }
+    public string Title { get; private set; }
     public string Description { get; private set; }
-    public string ProjectUrl { get; private set; }
-    public byte[] DemoGif { get; private set; }
+    public string Url { get; private set; }
+    public string DemoGifPath { get; private set; }
     public bool IsFeatured { get; private set; }
-    
+    public DateTime Created { get; private set; }
+    public DateTime LastModified { get; private set; }
+
     // navigation properties
-    public ProfileEntity ResumeEntity { get; private set; }
+    public ProfileEntity ProfileEntity { get; private set; }
 }

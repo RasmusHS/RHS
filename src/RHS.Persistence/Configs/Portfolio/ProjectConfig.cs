@@ -9,12 +9,9 @@ public class ProjectConfig : IEntityTypeConfiguration<ProjectEntity>
     public void Configure(EntityTypeBuilder<ProjectEntity> builder)
     {
         builder.HasKey(p => p.Id);
-        builder.Property(p => p.Id).HasConversion(
-            id => id.Value,
-            value => ProjectId.GetExisting(value).Value!);
-        
-        builder.HasOne(p => p.ResumeEntity)
+
+        builder.HasOne(p => p.ProfileEntity)
             .WithMany(r => r.Projects)
-            .HasForeignKey(p => p.ResumeId);
+            .HasForeignKey(p => p.ProfileId);
     }
 }
