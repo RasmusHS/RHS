@@ -1,5 +1,6 @@
 using RHS.API.Endpoints.Portfolio.Profile;
 using RHS.API.Endpoints.Portfolio.Project;
+using RHS.API.Profiles;
 using RHS.API.Utilities;
 using RHS.Persistence;
 
@@ -14,6 +15,7 @@ builder.Services.AddSwaggerGen();
 // Add-Migration
 // Name: Initial
 builder.Services.AddPersistence(builder.Configuration);
+builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile));
 
 var app = builder.Build();
 
@@ -32,8 +34,8 @@ app.UseRouting();
 app.UseAuthorization();
 
 // Map endpoints
-app.MapGetProfileRoutes();
-app.MapGetProjectRoutes();
+app.MapGetProfileRoutes(builder.Services);
+app.MapGetProjectRoutes(builder.Services);
 
 //Console.WriteLine("API started successfully.");
 app.Run();
