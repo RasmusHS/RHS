@@ -34,8 +34,8 @@ app.UseRouting();
 app.UseAuthorization();
 
 // Map endpoints
-app.MapGetProfileRoutes(builder.Services);
-app.MapGetProjectRoutes(builder.Services);
+app.MapGetProfileRoutes();
+app.MapGetProjectRoutes();
 
 //Console.WriteLine("API started successfully.");
 app.Run();
