@@ -1,20 +1,35 @@
-Arbejder i øjeblikket i branch: Frontend
+# Personal Website
+This project has 2 main purposes.
+1. Function as a portfolio.
+2. Learning how real software gets shipped to production.
 
-# Portfolio Hjemmeside/Website
-Dette portfolio projekt har 2 formål:
-1. Bruge som en mulighed for at lære nyt: Frontend (React eller Blazor), CI/CD og Azure
-2. Fungerer som enn portfolio hjemmeside, hvor jeg kan fremvise andre projekter jeg kommer til at arbejde på i fremtiden
+# Documentation
+WIP
 
-# Dokumentation
-Nedenfor ses den seneste iteration af projektets ER mapping diagram:\
-![alt text](https://github.com/RasmusHS/RHS/blob/master/ER_Mapping_Diagram_V2.png "ER_Mapping_Diagram_V2")
-
-# Planer
-- [x] Sæt API projekt op
-- [x] Sæt docker compose op med lokal MSSQL db
-- [x] Undersøg og setup integrationstest
-  - [x] Skriv tests til GET endpoints
-  - [x] Merge API-Implementation ind til master
-- [x] Setup automatisk deployment til Azure op via GitHub Actions CI/CD
-- [x] Setup Azure Key Vault til secrets
-- [ ] Lav simpelt statisk UI i endten React eller Blazor
+# Plans
+- [ ] Refactor project to a extended vertical slice.
+	- [ ] Cut down to frontend, api, domain, persistence, and database
+		- [ ] Switch to postgres
+		- [ ] Delete all tests. New ones will be implemented as the refactor moves along
+		- [ ] Remove Mediatr entirely
+		- [ ] Cut domain down to 2 entities. ProfileEntity (formerly ResumeEntity) and ProjectEntity
+	- [ ] Implement OneOf package to the api
+		- [ ] Implement an error wrapper
+	- [ ] Minimal api endpoints. Each endpoint is a static method in its own file.
+		- [ ] Add a Get for getting a single profile with all projects
+		- [ ] Add a Get for getting a profile's projects filtered by if they're featured or not. The rest of a project's data should also be preloaded.
+		- [ ] Add a Get for getting a single project
+	- [ ] Frontend 
+		- [ ] Use blazor
+		- [ ] Settle on a design 
+			- [ ] Dark mode as a default
+			- [ ] Pitch black background
+			- [ ] Text cards, buttons and any other ui element gets a dark gray background to stand out from the black backgroup
+			- [ ] Rule of thumb: The closer an element is to the foreground, the lighter the gray background is compared to the one before
+	- [ ] Infrastructure
+		- [ ] Update dockerfiles and docker compose
+		- [ ] Volume for media files (./media:/app/media)
+		- [ ] Setup HTTPS/TLS (Traefik?)
+		- [ ] Setup secrets management for db access and api access
+- [ ] Deployment 
+	- [ ] Tag based deployment to Hetzner via GitHub Actions
