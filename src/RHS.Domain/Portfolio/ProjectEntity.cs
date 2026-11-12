@@ -14,8 +14,9 @@ public sealed class ProjectEntity
         DemoGifPath = demoGifPath;
         IsFeatured = isFeatured;
 
-        Created = DateTime.UtcNow;
-        LastModified = DateTime.UtcNow;
+        var timestamp = DateTime.UtcNow;
+        Created = timestamp;
+        LastModified = timestamp;
     }
 
     public static ProjectEntity Create(Guid profileId, string title, string description, string url, string demoGifPath, bool isFeatured)

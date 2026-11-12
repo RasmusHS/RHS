@@ -23,8 +23,9 @@ public sealed class ProfileEntity
         LinkedInLink = linkedInLink;
         PhotoPath = photoPath;
 
-        Created = DateTime.UtcNow;
-        LastModified = DateTime.UtcNow;
+        var timestamp = DateTime.UtcNow;
+        Created = timestamp;
+        LastModified = timestamp;
     }
 
     public static ProfileEntity Create(string introduction, string firstName, string lastName,

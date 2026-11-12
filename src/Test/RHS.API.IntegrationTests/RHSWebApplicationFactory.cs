@@ -3,18 +3,21 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using RHS.Persistence;
-using Testcontainers.MsSql;
+using Testcontainers.PostgreSql;
 
 namespace RHS.API.IntegrationTests;
 
 public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly MsSqlContainer _dbContainer = new MsSqlBuilder() //TODO: Change to Postgres
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-        .WithName($"rhs_dev.db{Guid.NewGuid():N}") 
-        .WithPassword("yourStrong(!)Password")
+    private readonly PostgreSqlContainer _dbContainer = new PostgreSqlBuilder("postgres:18")
+        .WithName($"rhs_dev.db{Guid.NewGuid():N}")
+        .WithDatabase("rhs_dev")
+        .WithUsername("rhs_dev")
+        .WithPassword("postgres")
         .WithCleanUp(true)
         .Build();
 
@@ -25,7 +28,7 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
-        
+
         builder.ConfigureTestServices(services =>
         {
             var descriptor = services
@@ -36,12 +39,15 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
                 services.Remove(descriptor);
             }
 
+            services.RemoveAll<DbContextOptions<PortfolioDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<PortfolioDbContext>>();
+
             services.AddDbContext<PortfolioDbContext>(options =>
             {
                 options
-                    .UseSqlServer(_dbContainer.GetConnectionString() + ";Database=rhs_dev.db")
+                    .UseNpgsql(_dbContainer.GetConnectionString())
                     .UseSnakeCaseNamingConvention()
-                    .ConfigureWarnings(warnings => 
+                    .ConfigureWarnings(warnings =>
                         warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
             });
         });
@@ -71,6 +77,10 @@ public class RHSWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
     {
         return _dbContainer.StartAsync();
     }
-    
-    public new Task DisposeAsync() => Task.CompletedTask;
+
+    public new async Task DisposeAsync()
+    {
+        await _dbContainer.DisposeAsync();
+        await base.DisposeAsync();
+    }
 }

@@ -1,6 +1,4 @@
-﻿using MediatR;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using RHS.Persistence;
 
 namespace RHS.API.IntegrationTests;
@@ -9,14 +7,12 @@ public abstract class BaseIntegrationTest : IClassFixture<RHSWebApplicationFacto
 {
     private readonly IServiceScope _scope;
     private readonly RHSWebApplicationFactory _factory;
-    protected readonly ISender Sender;
     protected readonly PortfolioDbContext DbContext;
 
     protected BaseIntegrationTest(RHSWebApplicationFactory factory)
     {
         _factory = factory;
         _scope = factory.Services.CreateScope();
-        Sender = _scope.ServiceProvider.GetRequiredService<ISender>();
         DbContext = _scope.ServiceProvider.GetRequiredService<PortfolioDbContext>();
         InitializeDatabaseAsync().GetAwaiter().GetResult();
     }
